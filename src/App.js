@@ -1,25 +1,43 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from 'react'
+import "bootstrap/dist/css/bootstrap.min.css";
+import NavBar from './Components/NavBar';
+import { moviesData } from './Data';
+import MovieList from './Components/MovieList';
+import AddMovie from './Components/AddMovie';
+import FilterMovie from './Components/FilterMovie';
 
-function App() {
+const App = () => {
+  const [filterRate, setFilterRate] = useState(0);
+  const [filterTitle, setFilterTitle] = useState("");
+  const [movies, setMovies] = useState(moviesData);
+  const add = (newMovie) => {
+    setMovies([newMovie,...movies]);
+  }
+  const resetFilter = () => {
+    setFilterTitle("");
+    setFilterRate(0);
+
+  }
+  // console.log(movies);
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      {/* Navbar */}
+      <NavBar />
+      <FilterMovie
+        setFilterTitle={setFilterTitle}
+        setFilterRate={setFilterRate}
+        filterRate={filterRate}
+        resetFilter={resetFilter}
+        filterTitle={filterTitle}
+      />
+      <AddMovie add={add} />
+      <MovieList
+        moviesData={moviesData}
+        filterTitle={filterTitle}
+        filterRate={filterRate}
+      />
     </div>
   );
 }
 
-export default App;
+export default App 
